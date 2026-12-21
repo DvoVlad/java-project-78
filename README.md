@@ -1,5 +1,5 @@
 # Валидатор данных (Java)
-
+![Build](https://github.com/Dvovlad/java-project-78/actions/workflows/main.yml/badge.svg)
 [![hexlet-check](https://github.com/DvoVlad/java-project-78/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/DvoVlad/java-project-78/actions)
 
 Создание собственной библиотеки для проверки корректности (валидации) данных – отличный способ прокачать навыки проектирования кода, в особенности, объектно-ориентированной архитектуры. Создание правильных иерархий классов, расширяемая архитектура, применение принципов SOLID, использование fluent-интерфейса – все это предстоит делать в проекте
