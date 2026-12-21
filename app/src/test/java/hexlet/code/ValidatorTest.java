@@ -49,7 +49,7 @@ public class ValidatorTest {
     }
 
     @Test
-    public void testStringAll() {
+    public void testStringSchemaAll() {
         var v = validator.string().required().minLength(5).contains("World");
         assertFalse(v.isValid(""));
         assertFalse(v.isValid(null));
@@ -57,5 +57,46 @@ public class ValidatorTest {
         assertTrue(v.isValid("World"));
         assertFalse(v.isValid("world"));
         assertFalse(v.minLength(6).isValid("World"));
+    }
+
+    @Test
+    public void testNumberSchema() {
+        var v = validator.number();
+        assertTrue(v.isValid(5));
+        assertTrue(v.isValid(null));
+    }
+
+    @Test
+    public void testNumberSchemaRequired() {
+        var v = validator.number().required();
+        assertTrue(v.isValid(5));
+        assertFalse(v.isValid(null));
+    }
+
+    @Test
+    public void testNumberSchemaRange() {
+        var v = validator.number().range(5, 10);
+        assertTrue(v.isValid(5));
+        assertTrue(v.isValid(7));
+        assertTrue(v.isValid(10));
+        assertTrue(v.isValid(null));
+    }
+
+    @Test
+    public void testNumberSchemaPositive() {
+        var v = validator.number().positive();
+        assertTrue(v.isValid(5));
+        assertFalse(v.isValid(0));
+        assertFalse(v.isValid(-5));
+        assertTrue(v.isValid(null));
+    }
+
+    @Test
+    public void testNumberSchemaAll() {
+        var v = validator.number().required().positive().range(0, 5);
+        assertTrue(v.isValid(5));
+        assertTrue(v.isValid(4));
+        assertFalse(v.isValid(0));
+        assertFalse(v.isValid(null));
     }
 }
