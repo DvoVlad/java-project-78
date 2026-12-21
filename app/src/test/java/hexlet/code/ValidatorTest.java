@@ -79,6 +79,7 @@ public class ValidatorTest {
         assertTrue(v.isValid(5));
         assertTrue(v.isValid(7));
         assertTrue(v.isValid(10));
+        assertFalse(v.isValid(11));
         assertTrue(v.isValid(null));
     }
 
