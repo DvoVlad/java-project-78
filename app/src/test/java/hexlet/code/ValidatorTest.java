@@ -209,4 +209,48 @@ public class ValidatorTest {
         ValidMap.put("data", nestedMapWrong);
         assertFalse(v.isValid(ValidMap));
     }
+
+    @Test
+    public void testMapSchemaShape4() {
+        Map<String, BaseSchema<?>> schemas = new HashMap<>();
+        schemas.put("firstName", validator.string().required());
+        schemas.put("lastName", validator.string().required().minLength(2));
+        schemas.put("passport", validator.number().required().positive());
+        var v = validator.map().required().shape(schemas);
+        var NoValidMap = new HashMap<String, Object>();
+        NoValidMap.put("firstName", "1");
+        NoValidMap.put("lastName", "22");
+        NoValidMap.put("pass", 100);
+        assertFalse(v.isValid(NoValidMap));
+    }
+
+    @Test
+    public void testMapSchemaShape5NotString() {
+        Map<String, BaseSchema<?>> schemas = new HashMap<>();
+        schemas.put("firstName", validator.string().required());
+        var v = validator.map().required().shape(schemas);
+        var NoValidMap = new HashMap<String, Integer>();
+        NoValidMap.put("firstName", 1);
+        assertFalse(v.isValid(NoValidMap));
+    }
+
+    @Test
+    public void testMapSchemaShape5NotNumber() {
+        Map<String, BaseSchema<?>> schemas = new HashMap<>();
+        schemas.put("sum", validator.number().required());
+        var v = validator.map().required().shape(schemas);
+        var NoValidMap = new HashMap<String, String>();
+        NoValidMap.put("sum", "1");
+        assertFalse(v.isValid(NoValidMap));
+    }
+
+    @Test
+    public void testMapSchemaShape5NotMap() {
+        Map<String, BaseSchema<?>> schemas = new HashMap<>();
+        schemas.put("data", validator.map().required());
+        var v = validator.map().required().shape(schemas);
+        var NoValidMap = new HashMap<String, String>();
+        NoValidMap.put("data", "1");
+        assertFalse(v.isValid(NoValidMap));
+    }
 }
