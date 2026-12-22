@@ -3,7 +3,9 @@ package hexlet.code;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import hexlet.code.schemas.BaseSchema;
 import java.util.HashMap;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -137,5 +139,74 @@ public class ValidatorTest {
         validMap.put("test", "1");
         validMap.put("test2", "2");
         assertTrue(v.isValid(validMap));
+    }
+
+    @Test
+    public void testMapSchemaShape() {
+        Map<String, BaseSchema<String>> schemas = new HashMap<>();
+        schemas.put("firstName", validator.string().required());
+        schemas.put("lastName", validator.string().required().minLength(2));
+        var v = validator.map().required().shape(schemas);
+        var NotValidMap = new HashMap<String, String>();
+        NotValidMap.put("firstName", "1");
+        NotValidMap.put("lastName", "2");
+        assertFalse(v.isValid(NotValidMap));
+        NotValidMap.put("lastName", "22");
+        assertTrue(v.isValid(NotValidMap));
+        assertFalse(v.isValid(null));
+    }
+
+    @Test
+    public void testMapSchemaShape2() {
+        Map<String, BaseSchema<?>> schemas = new HashMap<>();
+        schemas.put("firstName", validator.string().required());
+        schemas.put("lastName", validator.string().required().minLength(2));
+        schemas.put("passport", validator.number().required().positive());
+        var v = validator.map().required().shape(schemas);
+        var NotValidMap = new HashMap<String, Object>();
+        NotValidMap.put("firstName", "1");
+        NotValidMap.put("lastName", "22");
+        assertFalse(v.isValid(NotValidMap));
+        NotValidMap.put("passport", 100);
+        assertTrue(v.isValid(NotValidMap));
+        NotValidMap.put("passport", -100);
+        assertFalse(v.isValid(NotValidMap));
+    }
+
+    @Test
+    public void testMapSchemaShape3MissingField() {
+        Map<String, BaseSchema<?>> schemas = new HashMap<>();
+        schemas.put("firstName", validator.string().required());
+        schemas.put("lastName", validator.string().required().minLength(2));
+        schemas.put("passport", validator.number().required().positive());
+        var v = validator.map().required().shape(schemas);
+        var ValidMap = new HashMap<String, Object>();
+        ValidMap.put("firstName", "1");
+        ValidMap.put("lastName", "22");
+        ValidMap.put("passport", 100);
+        assertTrue(v.isValid(ValidMap));
+        ValidMap.put("missing", "Test");
+        assertFalse(v.isValid(ValidMap));
+    }
+
+    @Test
+    public void testMapSchemaShape4NestedMap() {
+        Map<String, BaseSchema<?>> schemas = new HashMap<>();
+        schemas.put("firstName", validator.string().required());
+        schemas.put("lastName", validator.string().required().minLength(2));
+        schemas.put("data", validator.map().required().sizeof(2));
+        var v = validator.map().required().shape(schemas);
+        var ValidMap = new HashMap<String, Object>();
+        ValidMap.put("firstName", "1");
+        ValidMap.put("lastName", "22");
+        var nestedMap = new HashMap<String, String>();
+        nestedMap.put("data1", "somedata");
+        nestedMap.put("data2", "somedata news");
+        ValidMap.put("data", nestedMap);
+        assertTrue(v.isValid(ValidMap));
+        var nestedMapWrong = new HashMap<String, String>();
+        nestedMapWrong.put("data1", "somedata");
+        ValidMap.put("data", nestedMapWrong);
+        assertFalse(v.isValid(ValidMap));
     }
 }
