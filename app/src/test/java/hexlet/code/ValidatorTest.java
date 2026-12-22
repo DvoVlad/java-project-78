@@ -95,6 +95,7 @@ public class ValidatorTest {
     @Test
     public void testNumberSchemaAll() {
         var v = validator.number().required().positive().range(0, 5);
+        assertFalse(v.isValid(6));
         assertTrue(v.isValid(5));
         assertTrue(v.isValid(4));
         assertFalse(v.isValid(0));
