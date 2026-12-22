@@ -4,6 +4,7 @@ import java.util.Map;
 
 public class MapSizeof implements Condition<Map<?, ?>> {
     private final int size;
+
     public MapSizeof(int size) {
         this.size = size;
     }

@@ -2,7 +2,6 @@ package hexlet.code.schemas;
 
 import hexlet.code.schemas.conditions.MapRequired;
 import hexlet.code.schemas.conditions.MapSizeof;
-
 import java.util.Map;
 
 public class MapSchema extends BaseSchema<Map<?, ?>> {
