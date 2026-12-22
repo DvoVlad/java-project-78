@@ -1,5 +1,7 @@
 package hexlet.code;
 
+import java.util.HashMap;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
@@ -100,5 +102,41 @@ public class ValidatorTest {
         assertTrue(v.isValid(4));
         assertFalse(v.isValid(0));
         assertFalse(v.isValid(null));
+    }
+
+    @Test
+    public void testMapSchema() {
+        var v = validator.map();
+        assertTrue(v.isValid(null));
+        assertTrue(v.isValid(new HashMap<String, String>()));
+    }
+
+    @Test
+    public void testMapSchemaRequired() {
+        var v = validator.map().required();
+        assertFalse(v.isValid(null));
+        assertTrue(v.isValid(new HashMap<String, String>()));
+    }
+
+    @Test
+    public void testMapSchemaSizeof() {
+        var v = validator.map().sizeof(2);
+        assertTrue(v.isValid(null));
+        assertFalse(v.isValid(new HashMap<String, String>()));
+        var validMap = new HashMap<String, String>();
+        validMap.put("test", "1");
+        validMap.put("test2", "2");
+        assertTrue(v.isValid(validMap));
+    }
+
+    @Test
+    public void testMapSchemaAll() {
+        var v = validator.map().required().sizeof(2);
+        assertFalse(v.isValid(null));
+        assertFalse(v.isValid(new HashMap<String, String>()));
+        var validMap = new HashMap<String, String>();
+        validMap.put("test", "1");
+        validMap.put("test2", "2");
+        assertTrue(v.isValid(validMap));
     }
 }
