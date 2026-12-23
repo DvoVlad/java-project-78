@@ -53,6 +53,8 @@ public class MapShape implements Condition<Map<?, ?>> {
                 } else {
                     result = false;
                 }
+            } else {
+                result = false;
             }
         }
         return result;
