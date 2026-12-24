@@ -1,22 +1,32 @@
 package hexlet.code.schemas;
 
-import hexlet.code.schemas.conditions.NumberInRange;
-import hexlet.code.schemas.conditions.NumberIsPositive;
-import hexlet.code.schemas.conditions.NumberRequired;
-
 public class NumberSchema extends BaseSchema<Integer> {
     public NumberSchema required() {
-        conditions.put("required", new NumberRequired());
+        conditions.put("required", (obj) -> obj != null);
         return this;
     }
 
     public NumberSchema positive() {
-        conditions.put("positive", new NumberIsPositive());
+        conditions.put(
+                "positive",
+                (obj) -> {
+                    if (obj == null) {
+                        return true;
+                    }
+                    return obj > 0;
+                });
         return this;
     }
 
     public NumberSchema range(int start, int end) {
-        conditions.put("range", new NumberInRange(start, end));
+        conditions.put(
+                "range",
+                (obj) -> {
+                    if (obj == null) {
+                        return true;
+                    }
+                    return obj >= start && obj <= end;
+                });
         return this;
     }
 }

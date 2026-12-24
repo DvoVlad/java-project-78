@@ -1,22 +1,32 @@
 package hexlet.code.schemas;
 
-import hexlet.code.schemas.conditions.StringContains;
-import hexlet.code.schemas.conditions.StringMinLength;
-import hexlet.code.schemas.conditions.StringRequired;
-
 public class StringSchema extends BaseSchema<String> {
     public StringSchema required() {
-        conditions.put("required", new StringRequired());
+        conditions.put("required", (obj) -> obj != null && !obj.isEmpty());
         return this;
     }
 
     public StringSchema minLength(int size) {
-        conditions.put("minLength", new StringMinLength(size));
+        conditions.put(
+                "minLength",
+                (obj) -> {
+                    if (obj == null || obj.isEmpty()) {
+                        return true;
+                    }
+                    return obj.length() >= size;
+                });
         return this;
     }
 
     public StringSchema contains(String contain) {
-        conditions.put("contains", new StringContains(contain));
+        conditions.put(
+                "contains",
+                (obj) -> {
+                    if (obj == null || obj.isEmpty()) {
+                        return true;
+                    }
+                    return obj.contains(contain);
+                });
         return this;
     }
 }

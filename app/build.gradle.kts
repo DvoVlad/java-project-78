@@ -1,12 +1,8 @@
 plugins {
-    application
+    java
     jacoco
     id("com.diffplug.spotless") version "6.25.0"
     id("io.github.ben-manes.versions") version "0.66.0"
-}
-
-application {
-    mainClass = "hexlet.code.App"
 }
 
 group = "hexlet.code"
@@ -24,10 +20,6 @@ spotless {
         formatAnnotations()
         indentWithSpaces(4)
     }
-}
-
-tasks.getByName("run", JavaExec::class) {
-    standardInput = System.`in`
 }
 
 dependencies {
