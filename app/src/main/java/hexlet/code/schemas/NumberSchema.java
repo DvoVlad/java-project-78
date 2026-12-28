@@ -1,6 +1,14 @@
 package hexlet.code.schemas;
 
 public class NumberSchema extends BaseSchema<Integer> {
+    @Override
+    public boolean isValidValue(Object value) {
+        if (value instanceof Integer i) {
+            return isValid(i);
+        }
+        return false;
+    }
+
     public NumberSchema required() {
         conditions.put("required", (obj) -> obj != null);
         return this;
@@ -10,9 +18,6 @@ public class NumberSchema extends BaseSchema<Integer> {
         conditions.put(
                 "positive",
                 (obj) -> {
-                    if (obj == null) {
-                        return true;
-                    }
                     return obj > 0;
                 });
         return this;
@@ -22,9 +27,6 @@ public class NumberSchema extends BaseSchema<Integer> {
         conditions.put(
                 "range",
                 (obj) -> {
-                    if (obj == null) {
-                        return true;
-                    }
                     return obj >= start && obj <= end;
                 });
         return this;

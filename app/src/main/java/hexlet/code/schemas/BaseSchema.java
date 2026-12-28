@@ -4,15 +4,30 @@ import hexlet.code.schemas.conditions.Condition;
 import java.util.HashMap;
 import java.util.Map;
 
-public class BaseSchema<T> {
+public abstract class BaseSchema<T> {
     protected final Map<String, Condition<T>> conditions = new HashMap<>();
 
+    protected boolean isEmptyData(T obj) {
+        return obj == null;
+    }
+
     public boolean isValid(T data) {
-        for (var condition : this.conditions.values()) {
-            if (!condition.check(data)) {
-                return false;
+        for (var pair : this.conditions.entrySet()) {
+            var condition = pair.getValue();
+            if (!pair.getKey().equals("required")) {
+                if (!isEmptyData(data)) {
+                    if (!condition.check(data)) {
+                        return false;
+                    }
+                }
+            } else {
+                if (!condition.check(data)) {
+                    return false;
+                }
             }
         }
         return true;
     }
+
+    public abstract boolean isValidValue(Object value);
 }

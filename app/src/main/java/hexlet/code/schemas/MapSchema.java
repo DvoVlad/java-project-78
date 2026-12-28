@@ -3,6 +3,14 @@ package hexlet.code.schemas;
 import java.util.Map;
 
 public class MapSchema extends BaseSchema<Map<?, ?>> {
+    @Override
+    public boolean isValidValue(Object value) {
+        if (value instanceof Map<?, ?> m) {
+            return isValid(m);
+        }
+        return false;
+    }
+
     public MapSchema required() {
         conditions.put("required", (obj) -> obj != null);
         return this;
@@ -12,9 +20,6 @@ public class MapSchema extends BaseSchema<Map<?, ?>> {
         conditions.put(
                 "sizeof",
                 (obj) -> {
-                    if (obj == null) {
-                        return true;
-                    }
                     return obj.size() == size;
                 });
         return this;
@@ -24,13 +29,12 @@ public class MapSchema extends BaseSchema<Map<?, ?>> {
         conditions.put(
                 "shape",
                 (obj) -> {
-                    if (null == obj) {
+                    if (obj == null) {
                         return true;
                     }
                     if (obj.size() != schema.size()) {
                         return false;
                     }
-                    boolean result = true;
                     for (var key : obj.keySet()) {
                         if (!schema.containsKey(key)) {
                             return false;
@@ -39,35 +43,11 @@ public class MapSchema extends BaseSchema<Map<?, ?>> {
                     for (var pair : obj.entrySet()) {
                         var key = pair.getKey();
                         var value = pair.getValue();
-                        if (schema.get(key) instanceof StringSchema resultSchema) {
-                            if (value instanceof String resultValue) {
-                                if (!resultSchema.isValid(resultValue)) {
-                                    result = false;
-                                }
-                            } else {
-                                result = false;
-                            }
-                        } else if (schema.get(key) instanceof NumberSchema resultSchema) {
-                            if (value instanceof Integer resultValue) {
-                                if (!resultSchema.isValid(resultValue)) {
-                                    result = false;
-                                }
-                            } else {
-                                result = false;
-                            }
-                        } else if (schema.get(key) instanceof MapSchema resultSchema) {
-                            if (value instanceof Map<?, ?> resultValue) {
-                                if (!resultSchema.isValid(resultValue)) {
-                                    result = false;
-                                }
-                            } else {
-                                result = false;
-                            }
-                        } else {
-                            result = false;
+                        if (!schema.get(key).isValidValue(value)) {
+                            return false;
                         }
                     }
-                    return result;
+                    return true;
                 });
         return this;
     }
