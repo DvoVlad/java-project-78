@@ -29,9 +29,6 @@ public class MapSchema extends BaseSchema<Map<?, ?>> {
         conditions.put(
                 "shape",
                 (obj) -> {
-                    if (obj == null) {
-                        return true;
-                    }
                     if (obj.size() != schema.size()) {
                         return false;
                     }
