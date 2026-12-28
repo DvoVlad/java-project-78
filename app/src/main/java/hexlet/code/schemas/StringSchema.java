@@ -14,7 +14,7 @@ public class StringSchema extends BaseSchema<String> {
     }
 
     public StringSchema required() {
-        conditions.put("required", (obj) -> obj != null && !obj.isEmpty());
+        conditions.put("required", (obj) -> !isEmptyData(obj));
         return this;
     }
 

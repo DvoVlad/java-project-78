@@ -10,7 +10,7 @@ public class NumberSchema extends BaseSchema<Integer> {
     }
 
     public NumberSchema required() {
-        conditions.put("required", (obj) -> obj != null);
+        conditions.put("required", (obj) -> !isEmptyData(obj));
         return this;
     }
 
