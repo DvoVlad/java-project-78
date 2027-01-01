@@ -32,14 +32,14 @@ public class MapSchema extends BaseSchema<Map<?, ?>> {
                     if (obj.size() != schema.size()) {
                         return false;
                     }
-                    for (var key : obj.keySet()) {
-                        if (!schema.containsKey(key)) {
-                            return false;
-                        }
-                    }
                     for (var pair : obj.entrySet()) {
                         var key = pair.getKey();
                         var value = pair.getValue();
+
+                        if (!schema.containsKey(key)) {
+                            return false;
+                        }
+
                         if (!schema.get(key).isValidValue(value)) {
                             return false;
                         }

@@ -1,11 +1,11 @@
 package hexlet.code.schemas;
 
-import hexlet.code.schemas.conditions.Condition;
+import java.util.function.Predicate;
 import java.util.HashMap;
 import java.util.Map;
 
 public abstract class BaseSchema<T> {
-    protected final Map<String, Condition<T>> conditions = new HashMap<>();
+    protected final Map<String, Predicate<T>> conditions = new HashMap<>();
 
     protected boolean isEmptyData(T obj) {
         return obj == null;
@@ -16,12 +16,12 @@ public abstract class BaseSchema<T> {
             var condition = pair.getValue();
             if (!pair.getKey().equals("required")) {
                 if (!isEmptyData(data)) {
-                    if (!condition.check(data)) {
+                    if (!condition.test(data)) {
                         return false;
                     }
                 }
             } else {
-                if (!condition.check(data)) {
+                if (!condition.test(data)) {
                     return false;
                 }
             }
