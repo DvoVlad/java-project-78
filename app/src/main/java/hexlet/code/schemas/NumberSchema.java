@@ -1,6 +1,10 @@
 package hexlet.code.schemas;
 
 public class NumberSchema extends BaseSchema<Integer> {
+    public NumberSchema() {
+        conditions.put("required", (obj) -> obj != null);
+    }
+
     @Override
     public boolean isValidValue(Object value) {
         if (value instanceof Integer i) {
@@ -10,7 +14,7 @@ public class NumberSchema extends BaseSchema<Integer> {
     }
 
     public NumberSchema required() {
-        conditions.put("required", (obj) -> !isEmptyData(obj));
+        this.required = true;
         return this;
     }
 

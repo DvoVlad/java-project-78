@@ -3,6 +3,10 @@ package hexlet.code.schemas;
 import java.util.Map;
 
 public class MapSchema extends BaseSchema<Map<?, ?>> {
+    public MapSchema() {
+        conditions.put("required", (obj) -> obj != null);
+    }
+
     @Override
     public boolean isValidValue(Object value) {
         if (value instanceof Map<?, ?> m) {
@@ -12,7 +16,7 @@ public class MapSchema extends BaseSchema<Map<?, ?>> {
     }
 
     public MapSchema required() {
-        conditions.put("required", (obj) -> !isEmptyData(obj));
+        this.required = true;
         return this;
     }
 

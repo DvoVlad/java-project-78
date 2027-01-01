@@ -1,6 +1,10 @@
 package hexlet.code.schemas;
 
 public class StringSchema extends BaseSchema<String> {
+    public StringSchema() {
+        conditions.put("required", (obj) -> obj != null && !obj.isEmpty());
+    }
+
     @Override
     public boolean isValidValue(Object value) {
         if (value instanceof String s) {
@@ -9,12 +13,8 @@ public class StringSchema extends BaseSchema<String> {
         return false;
     }
 
-    protected boolean isEmptyData(String obj) {
-        return obj == null || obj.isEmpty();
-    }
-
     public StringSchema required() {
-        conditions.put("required", (obj) -> !isEmptyData(obj));
+        this.required = true;
         return this;
     }
 

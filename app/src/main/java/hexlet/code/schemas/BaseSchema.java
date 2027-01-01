@@ -1,29 +1,23 @@
 package hexlet.code.schemas;
 
-import java.util.function.Predicate;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Predicate;
 
 public abstract class BaseSchema<T> {
-    protected final Map<String, Predicate<T>> conditions = new HashMap<>();
+    protected final Map<String, Predicate<T>> conditions = new LinkedHashMap<>();
 
-    protected boolean isEmptyData(T obj) {
-        return obj == null;
-    }
+    protected boolean required = false;
 
     public boolean isValid(T data) {
-        for (var pair : this.conditions.entrySet()) {
-            var condition = pair.getValue();
-            if (!pair.getKey().equals("required")) {
-                if (!isEmptyData(data)) {
-                    if (!condition.test(data)) {
-                        return false;
-                    }
-                }
-            } else {
-                if (!condition.test(data)) {
-                    return false;
-                }
+        if (!required) {
+            if (!this.conditions.get("required").test(data)) {
+                return true;
+            }
+        }
+        for (var condition : this.conditions.values()) {
+            if (!condition.test(data)) {
+                return false;
             }
         }
         return true;
